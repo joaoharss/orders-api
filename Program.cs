@@ -38,7 +38,7 @@ app.MapPost("/orders/", async (Order order, DbManager db) =>
     db.Orders.Add(order);
     await db.SaveChangesAsync();
 
-    return Results.Created($"/orders{order.Id}", order);
+    return Results.Created($"/orders/{order.Id}", order);
 });
 
 app.MapPut("/orders/{id}", async (Order newOrder, Guid id, DbManager db) =>
