@@ -30,14 +30,15 @@ public static class OrderMapRoute
             return Results.Created($"/orders/{order.Id}", order);
         });
 
-        orderGroup.MapPut("/{id}", async (Order newOrder, Guid id, DbManager db) =>
+        orderGroup.MapPut("/{id}", async (OrderDto newOrder, Guid id, DbManager db) =>
         {
             var oldOrder = await db.Orders.FindAsync(id);
 
             if (oldOrder == null)
                 return Results.NotFound();
 
-            oldOrder.CreateOrder = newOrder.CreateOrder;
+            //Change this when use AutoMapper bib.
+            db.Entry(oldOrder).CurrentValues.SetValues(newOrder);
 
             await db.SaveChangesAsync();
 
