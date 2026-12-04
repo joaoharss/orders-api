@@ -30,15 +30,15 @@ public static class ProductMapRoute
             return Results.Created($"{product.Id}", product);
         });
 
-        productsGroup.MapPut("/", async (Guid id, Product newProduct, DbManager db) =>
+        productsGroup.MapPut("/{id}/", async (Guid id, ProductDto newProduct, DbManager db) =>
         {
             var oldProduct = await db.Products.FindAsync(id);
 
             if (oldProduct == null)
                 return Results.NotFound();
 
-            oldProduct.Description = newProduct.Description;
-            oldProduct.Name = newProduct.Name;
+            //change this when use AutoMapper bib.
+            db.Entry(oldProduct).CurrentValues.SetValues(newProduct);
 
             await db.SaveChangesAsync();
 
