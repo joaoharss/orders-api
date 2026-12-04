@@ -1,0 +1,62 @@
+﻿using orders_api.Data;
+using orders_api.Models;
+using Microsoft.EntityFrameworkCore;
+
+namespace orders_api.Routes;
+
+public static class ProductMapRoute
+{
+    public static void MapProduct(this WebApplication app)
+    {
+        var productsGroup = app.MapGroup("/products");
+
+        productsGroup.MapGet("/", async (DbManager db) => await db.Products.ToListAsync());
+
+        productsGroup.MapGet("/{id}/", async (Guid id, DbManager db) =>
+        {
+            var product = await db.Products.FindAsync(id);
+
+            if (product == null)
+                return Results.NotFound();
+
+            return Results.Ok(product);
+        });
+
+        productsGroup.MapPost("/", async (Product product, DbManager db) =>
+        {
+            db.Products.Add(product);
+            await db.SaveChangesAsync();
+
+            return Results.Created($"{product.Id}", product);
+        });
+
+        productsGroup.MapPut("/", async (Guid id, Product newProduct, DbManager db) =>
+        {
+            var oldProduct = await db.Products.FindAsync(id);
+
+            if (oldProduct == null)
+                return Results.NotFound();
+
+            oldProduct.Description = newProduct.Description;
+            oldProduct.Name = newProduct.Name;
+
+            await db.SaveChangesAsync();
+
+            return Results.Ok(oldProduct);
+        });
+
+
+        productsGroup.MapDelete("/", async (Guid id, DbManager db) =>
+        {
+            var product = await db.Products.FindAsync(id);
+
+            if (product == null)
+                return Results.NotFound();
+
+            db.Products.Remove(product);
+            await db.SaveChangesAsync();
+
+            return Results.NoContent();
+        });
+    }
+}
