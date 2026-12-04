@@ -27,7 +27,7 @@ public static class ProductMapRoute
             db.Products.Add(product);
             await db.SaveChangesAsync();
 
-            return Results.Created($"{product.Id}", product);
+            return Results.Created($"/products/{product.Id}", product);
         });
 
         productsGroup.MapPut("/{id}/", async (Guid id, ProductDto newProduct, DbManager db) =>
@@ -46,7 +46,7 @@ public static class ProductMapRoute
         });
 
 
-        productsGroup.MapDelete("/", async (Guid id, DbManager db) =>
+        productsGroup.MapDelete("/{id}/", async (Guid id, DbManager db) =>
         {
             var product = await db.Products.FindAsync(id);
 
