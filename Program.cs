@@ -19,5 +19,6 @@ if (app.Environment.IsDevelopment())
 }
 
 app.MapOrder();
+app.MapProduct();
 
 app.Run();
