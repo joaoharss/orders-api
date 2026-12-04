@@ -1,6 +1,7 @@
 ﻿using orders_api.Data;
 using orders_api.Models;
 using Microsoft.EntityFrameworkCore;
+using orders_api.DTOs;
 
 namespace orders_api.Routes;
 
@@ -8,7 +9,8 @@ public static class OrderMapRoute
 {
     public static void MapOrder(this WebApplication app)
     {
-        var orderGroup = app.MapGroup("/orders");
+        var orderGroup = app.MapGroup("/orders")
+            .WithTags("Orders");
 
         orderGroup.MapGet("/", async (DbManager db) => await db.Orders.ToListAsync());
 
