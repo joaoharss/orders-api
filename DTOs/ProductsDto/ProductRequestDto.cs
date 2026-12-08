@@ -1,6 +1,6 @@
-﻿namespace orders_api.DTOs;
+﻿namespace orders_api.DTOs.ProductsDto;
 
-public class ProductDto
+public class ProductRequestDto
 {
     public string Name { get; set; } = string.Empty;
     public decimal Price { get; set; }
