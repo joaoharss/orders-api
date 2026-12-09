@@ -1,7 +1,7 @@
 ﻿using orders_api.Data;
 using orders_api.Models;
 using Microsoft.EntityFrameworkCore;
-using orders_api.DTOs;
+using orders_api.DTOs.OrdersDto;
 using AutoMapper;
 
 namespace orders_api.Routes;

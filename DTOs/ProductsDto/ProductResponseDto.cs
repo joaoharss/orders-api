@@ -1,4 +1,4 @@
-﻿namespace orders_api.DTOs;
+﻿namespace orders_api.DTOs.ProductsDto;
 
 public class ProductResponseDto
 {
